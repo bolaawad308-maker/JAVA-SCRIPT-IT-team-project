@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard تفاعلي</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">Dashboard</div>
+      <nav>
+        <button class="nav-btn active" data-page="home">الرئيسية</button>
+        <button class="nav-btn" data-page="todo">ToDo List</button>
+        <button class="nav-btn" data-page="palette">Color Palette</button>
+        <button class="nav-btn" data-page="tables">تقسيم جداول</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <section id="home" class="page active">
+        <h1>أهلاً بك في لوحة التحكم</h1>
+        <p>استخدم الأزرار في الشريط الجانبي للانتقال بين الصفحات التفاعلية.</p>
+        <div class="cards">
+          <article>
+            <h2>ToDo List</h2>
+            <p>أضف مهامك اليومية ووضع علامة عليها عند الانتهاء.</p>
+          </article>
+          <article>
+            <h2>Color Palette Generator</h2>
+            <p>أنشئ مجموعة ألوان من لون واحد وشاهد أربعة إختيارات إضافية.</p>
+          </article>
+          <article>
+            <h2>Table Splitter</h2>
+            <p>حول نص جدول إلى جدولين أو ثلاثة جداول تلقائياً.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="todo" class="page">
+        <h1>قائمة المهام</h1>
+        <div class="todo-panel">
+          <input id="todo-input" type="text" placeholder="أدخل مهمة جديدة" />
+          <button id="todo-add">أضف مهمة</button>
+        </div>
+        <ul id="todo-list" class="todo-list"></ul>
+      </section>
+
+      <section id="palette" class="page">
+        <h1>مولد لوحة الألوان</h1>
+        <div class="palette-panel">
+          <input id="color-input" type="color" value="#3b82f6" />
+          <button id="palette-generate">إنشاء لوحة</button>
+        </div>
+        <div id="palette-result" class="palette-grid"></div>
+      </section>
+
+      <section id="tables" class="page">
+        <h1>تقسيم الجداول</h1>
+        <p>اكتب صفوف جدول مفصولة بفواصل رأسية (|) وسيتم تقسيمها.</p>
+        <textarea id="table-input" rows="8" placeholder="مثال: اسم|العمر|الوظيفة\nأحمد|28|مطور\nسارة|25|مصممة"></textarea>
+        <div class="table-controls">
+          <label>عدد الأعمدة:</label>
+          <select id="split-count">
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+          <button id="table-generate">إنشاء الجداول</button>
+        </div>
+        <div id="table-output" class="table-output"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
